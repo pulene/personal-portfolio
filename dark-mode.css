@@ -1,0 +1,111 @@
+/* --- DARK MODE STYLES ONLY (Separate File) --- */
+
+body[data-theme='dark'] {
+    /* New Dark Background Gradient */
+    background: linear-gradient(135deg, #1f0124, #360f47, #1f0124, #360f47);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+    
+    /* Global Dark Theme Color Overrides */
+    --primary-color: #f0f0f0; /* White/Light text */
+    --secondary-color: #9d50b4; /* Purple highlight */
+    --light-text: #e0e0e0;
+    --card-bg: rgba(255, 255, 255, 0.08); /* Darker transparent glass */
+    --card-border: rgba(255, 255, 255, 0.2);
+    --modal-bg: rgba(0, 0, 0, 0.85);
+    --modal-card-solid: rgba(50, 20, 70, 0.95); /* Solid dark modal card */
+}
+
+/* Ensure all elements using --primary-color get the light color */
+body[data-theme='dark'] {
+    color: var(--primary-color);
+}
+
+body[data-theme='dark'] .greeting-text h1,
+body[data-theme='dark'] .project-number,
+body[data-theme='dark'] .contact-title,
+body[data-theme='dark'] .contact-link-item {
+    color: var(--secondary-color);
+}
+
+body[data-theme='dark'] .greeting-text p,
+body[data-theme='dark'] .project-title,
+body[data-theme='dark'] .contact-detail {
+    color: var(--primary-color);
+}
+
+body[data-theme='dark'] .contact-label {
+    color: var(--secondary-color);
+}
+
+body[data-theme='dark'] .contact-link-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--secondary-color);
+}
+
+/* Navigation specific adjustments */
+body[data-theme='dark'] nav {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+body[data-theme='dark'] nav ul li a,
+body[data-theme='dark'] .logo-link {
+    color: var(--light-text);
+}
+
+body[data-theme='dark'] nav ul li a:hover,
+body[data-theme='dark'] nav ul li a.active {
+    color: #ffaa00; /* Yellow highlight */
+    border-bottom: 2px solid #ffaa00;
+}
+
+/* CRITICAL FIX: Icon styling for Dark Mode - NO filter needed with two images */
+body[data-theme='dark'] .mode-toggle-icon {
+    width: 45px;
+    height: 45px;
+    
+    /* Ensure the light/dark icon image file is used as-is */
+
+    /* FIX: Add a light border/outline for visibility on dark background */
+    border: 2px solid var(--card-border); 
+    border-radius: 50%;
+}
+
+
+/* Modal specific adjustments - Using fixed colors for high contrast */
+body[data-theme='dark'] .modal-close-btn {
+    color: #ffaa00;
+}
+
+body[data-theme='dark'] .about-details .main-title,
+body[data-theme='dark'] .about-details h3,
+body[data-theme='dark'] .course-year h3,
+body[data-theme='dark'] .section-title {
+    color: #ffaa00;
+}
+
+body[data-theme='dark'] .personal-info {
+     border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body[data-theme='dark'] .personal-info h2,
+body[data-theme='dark'] .personal-info p,
+body[data-theme='dark'] .personal-info ul li,
+body[data-theme='dark'] .about-details p {
+    color: var(--light-text);
+}
+
+
+@media (max-width: 992px) {
+    body[data-theme='dark'] .personal-info {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    body[data-theme='dark'] .mode-toggle-icon {
+        /* Adjust for smaller nav bar */
+        width: 35px; 
+        height: 35px;
+    }
+}
+/* --- END DARK MODE STYLES --- */

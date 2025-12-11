@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paulene's Portfolio</title>
+    
+    <script>
+        const storedTheme = localStorage.getItem('theme');
+        document.body.setAttribute('data-theme', storedTheme || 'light');
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="dark-mode.css"> 
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo-link">
+                <img src="pictures/logo.png" alt="Paulene Logo" class="logo-img"> 
+                <span>Paulene</span>
+            </a>
+            <ul id="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contacts" class="nav-link">Contacts</a></li>
+                <li>
+                    <button id="theme-toggle-btn" class="profile-icon-link" aria-label="Toggle dark mode">
+                        <img src="pictures/mode-dark.png" alt="Mode Toggle Icon" class="mode-toggle-icon" id="theme-icon-img">
+                    </button>
+                </li>
+                <li>
+                    <a href="#" id="open-about-modal" class="profile-icon-link">
+                        <div class="profile-icon">
+                           <img src="pictures/formalpic.jpg" alt="Profile Picture" class="profile-pic-small-nav">
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="page-section">
+        <div class="glass-card home-card">
+            <div class="profile-pic-container">
+                <img src="pictures/formalpic.jpg" alt="Ma. Paulene Valle" class="profile-pic"> 
+            </div>
+            <div class="greeting-text">
+                <h1>Hi, I'm Ma. Paulene Valle</h1>
+                <p>A 2nd year BSIT student exploring the world of technology.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="page-section">
+        <a href="https://github.com/Nesqyk/tour-booking" target="_blank" class="project-link-card">
+            <div class="glass-card project-card">
+                <div class="project-image-container">
+                    <img src="pictures/project1.png" alt="Rufbac Tour Services Screenshot" class="project-main-image">
+                </div>
+                <div class="project-details">
+                    <h2 class="project-number">Project #1</h2>
+                    <h3 class="project-title">Rufbac Tour Services </h3>
+                    <p class="project-description">A complete tour booking platform with public landing page and admin dashboard. Built with PHP, MySQL, and Vanilla JavaScript featuring a modern Glassmorphism UI.</p>
+            </div>
+            </div>
+        </a>
+    </section>
+
+    <section id="contacts" class="page-section">
+        <div class="glass-card contact-card">
+            <h2 class="contact-title">Contacts</h2> 
+            <ul class="contact-list">
+                <li>
+                    <a href="https://github.com/pulene" target="_blank" class="contact-link-item">
+                        <img src="pictures/github.png" alt="GitHub" class="contact-icon-png"> 
+                        <div class="contact-text-group">
+                            <span class="contact-label">GitHub</span>
+                            <span class="contact-detail">pulene</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.facebook.com/PauleneValle" target="_blank" class="contact-link-item">
+                        <img src="pictures/fb.png" alt="Facebook" class="contact-icon-png"> 
+                            <div class="contact-text-group">
+                            <span class="contact-label">Facebook</span>
+                            <span class="contact-detail">Paulene Valle</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="tel:+639661665123" class="contact-link-item">
+                        <img src="pictures/phone.png" alt="Phone" class="contact-icon-png"> 	
+                            <div class="contact-text-group">
+                            <span class="contact-label">Phone</span>
+                            <span class="contact-detail">09661665123 / 09925577446</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="mailto:mapaulenedvalle@gmail.com" class="contact-link-item">
+                        <img src="pictures/email.png" alt="Email" class="contact-icon-png"> 
+                            <div class="contact-text-group">
+                            <span class="contact-label">Email</span>
+                            <span class="contact-detail">mapaulenedvalle@gmail.com</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <div id="about-modal-overlay" class="modal-overlay">
+        <div class="glass-card about-card-modal">
+            <button id="close-about-modal" class="modal-close-btn">&times;</button>
+            <div class="about-content">
+                <div class="personal-info">
+                    <div class="info-header">
+                        <img src="pictures/formalpic.jpg" alt="Ma. Paulene Valle" class="profile-pic-small">
+                        <h2>Ma. Paulene D. Valle</h2>
+                    </div>
+                    <p>09661665123 / 09925577446</p>
+                    <p>Upper, Jugan, Consolacion, Cebu</p>
+                    <div class="course-year">
+                        <div>
+                            <h3>COURSE</h3>
+                            <p>BSIT</p>
+                        </div>
+                        <div>
+                            <h3>YEAR </h3>
+                            <p>2ND YEAR</p>
+                        </div>
+                    </div>
+                    <h3 class="section-title">PERSONAL INFORMATION</h3>
+                    <ul>
+                        <li>Age: 18</li>
+                        <li>Gender: Female</li>
+                        <li>Civil Status: Single</li>
+                        <li>Date of Birth: June 28, 2006</li>
+                        <li>Place of Birth: Cebu City</li>
+                        <li>Nationality: Filipino</li>
+                        <li>Religion: Roman Catholic</li>
+                    </ul>
+                </div>
+
+                <div class="about-details">
+                    <h2 class="main-title">ABOUT ME</h2>
+                    <p>Hello! I'm Ma. Paulene D. Valle, a 2nd-year BSIT student from CTU Main Campus. My goal is to improve my skills slowly and create more projects as I grow.</p>
+                    
+                    <h3 class="section-title">LEARNING PROGRAMMING LANGUAGES:</h3>
+                    <p>C, JAVA, PYTHON, HTML, CSS, JAVASCRIPT, PHP</p>
+                    
+                    <h3 class="section-title">EDUCATIONAL BACKGROUND</h3>
+                    
+                    <h4>COLLEGE</h4>
+                    <p>Cebu Technological University - Main Campus</p>
+                    <p>Cebu City</p>
+                    <p>2024-Present</p>
+                    
+                    <h4>SENIOR HIGH SCHOOL</h4>
+                    <p>Consolacion National High School Day Class (Senior High School)</p>
+                    <p>Nangka, Consolacion, Cebu</p>
+                    <p>2022-2024</p>
+
+                    <h4>JUNIOR HIGH SCHOOL</h4>
+                    <p>Jugan National High School</p>
+                    <p>Jugan, Consolacion, Cebu</p>
+                    <p>2018-2022</p>
+
+                    <h4>ELEMENTARY</h4>
+                    <p>Jugan Elementary School</p>
+                    <p>Jugan, Consolacion, Cebu</p>
+                    <p>2012-2018</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

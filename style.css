@@ -1,0 +1,566 @@
+:root {
+    --primary-color: #4a115c; 
+    --secondary-color: #84279e; 
+    --light-text: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.2); 
+    --card-border: rgba(255, 255, 255, 0.5);
+    --modal-bg: rgba(0, 0, 0, 0.7); 
+
+    --modal-card-solid: rgba(181, 126, 219, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+    color: var(--primary-color);
+    background: linear-gradient(135deg, #b043c2, #b7afff, #b043c2, #b7afff);
+    background-size: 400% 400%;
+    background-attachment: fixed;
+    animation: gradientShift 20s ease infinite;
+    overflow-y: auto !important;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* NAVIGATION BAR */
+nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1400px;
+    
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 45px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    
+    z-index: 1000;
+    padding: 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 30px;
+}
+
+.logo-link, nav ul, .profile-icon-link {
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.page-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 130px;
+}
+
+.logo-link {
+    text-decoration: none;
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--light-text);
+}
+
+.logo-img {
+    height: 80px;
+    width: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 15px;
+    border: none;
+}
+
+.profile-icon-link {
+    text-decoration: none;
+    height: 80px;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.profile-icon {
+    margin-left: 20px;
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+
+.mode-toggle-icon {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    margin-left: 0; 
+}
+
+.profile-pic-small-nav {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffd700;
+    display: block;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: var(--light-text);
+    text-decoration: none;
+    font-size: 1.1em;
+    padding: 5px 0;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: #ffd700;
+    border-bottom: 2px solid #ffd700;
+}
+
+
+/* SECTIONS AND GLASS CARDS */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 25px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    padding: 40px;
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    color: var(--primary-color);
+    transition: transform 0.3s ease-in-out;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+}
+
+/* HOME SECTION */
+.home-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+}
+
+.profile-pic-container {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid var(--card-border);
+    margin-right: 50px;
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.greeting-text h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+.greeting-text p {
+    font-size: 1.5em;
+    color: var(--primary-color);
+}
+
+/* PROJECTS SECTION */
+.project-link-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    max-width: 1100px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.project-link-card:hover .glass-card {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.project-card {
+    text-align: center;
+    padding: 60px;
+    cursor: pointer;
+}
+
+.project-image-container {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin: 0 auto 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    border: 5px solid var(--card-border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.project-main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.project-number {
+    font-size: 1.5em;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.project-title {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+
+/* CONTACTS SECTION (Icon Size Fix) */
+.contact-card {
+    text-align: center;
+    max-width: 700px;
+}
+
+.contact-title {
+    font-size: 2em;
+    color: var(--secondary-color);
+    margin-bottom: 40px;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-list li {
+    display: flex;
+    justify-content: center;
+    font-size: 1.4em;
+    margin-bottom: 0;
+    text-align: left;
+}
+
+.contact-link-item {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: transform 0.3s, background 0.3s;
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+.contact-link-item:hover {
+    color: var(--secondary-color);
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.02);
+}
+
+.contact-list img.contact-icon-png {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border-radius: 5px;
+    margin-right: 20px;
+}
+
+.contact-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-grow: 1;
+}
+
+.contact-label {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 2px;
+}
+
+.contact-detail {
+    font-size: 0.9em;
+    font-weight: 400;
+    color: var(--primary-color);
+}
+
+
+/* MODAL STYLES */
+.modal-overlay {
+    display: none !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--modal-bg);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.modal-overlay.active {
+    display: flex !important;
+    opacity: 1;
+}
+
+.about-card-modal {
+    max-width: 900px;
+    width: 90%;
+    min-height: 400px;
+    position: relative;
+    padding: 30px;
+    
+    background: var(--modal-card-solid);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    color: var(--light-text);
+    
+    border-radius: 25px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+    max-height: 90vh; 
+    overflow-y: auto; 
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8em;
+    color: #ffd700;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.modal-close-btn:hover {
+    color: var(--light-text);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 30px;
+    text-align: left;
+}
+
+.personal-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-right: 20px;
+    border-right: 1px solid var(--card-border);
+}
+
+.info-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.profile-pic-small {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.personal-info h2 {
+    font-size: 1.1em;
+    color: var(--light-text);
+    margin-bottom: 5px;
+}
+
+.personal-info p {
+    font-size: 0.8em;
+    margin-bottom: 5px;
+    text-align: center;
+    color: var(--light-text);
+}
+
+.course-year {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.course-year div {
+    text-align: center;
+}
+
+.course-year h3 {
+    font-size: 0.75em;
+    color: #ffd700;
+}
+
+.course-year p {
+    font-size: 0.85em;
+    color: var(--light-text);
+}
+
+.section-title {
+    font-size: 0.85em;
+    color: #ffd700;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.personal-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.personal-info ul li {
+    font-size: 0.8em;
+    margin-bottom: 3px;
+    color: var(--light-text);
+}
+
+.about-details {
+    padding-left: 10px;
+}
+
+.main-title {
+    font-size: 1.5em;
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+.about-details p {
+    font-size: 0.85em;
+    margin-bottom: 10px;
+    color: var(--light-text);
+}
+
+.about-details h3 {
+    font-size: 0.85em;
+    color: #ffd700;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.about-details h4 {
+    font-size: 0.85em;
+    color: var(--light-text);
+    margin-top: 10px;
+}
+
+/* --- MEDIA QUERIES (Responsiveness) --- */
+@media (max-width: 992px) {
+    nav {
+        top: 10px;
+        width: 98%;
+        border-radius: 35px;
+    }
+
+    .nav-container {
+        padding: 10px 15px;
+    }
+    
+    .logo-link, nav ul, .profile-icon-link {
+        height: 60px;
+    }
+    
+    .logo-img {
+        height: 60px;
+        width: 60px;
+        margin-right: 10px;
+    }
+
+    .profile-pic-small-nav {
+        width: 45px;
+        height: 45px;
+    }
+
+    .mode-toggle-icon {
+        width: 35px; 
+        height: 35px;
+    }
+    
+    .page-section {
+        padding-top: 100px;
+    }
+
+    .contact-link-item {
+        max-width: none;
+    }
+
+    .contact-list img.contact-icon-png {
+        width: 55px;
+        height: 55px;
+        margin-right: 15px;
+    }
+    
+    .about-card-modal {
+        max-width: 95%;
+        padding: 20px;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .personal-info {
+        padding-right: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--card-border);
+        padding-bottom: 20px;
+        margin-bottom: 0;
+    }
+    
+    .personal-info p {
+        text-align: left;
+    }
+}
